@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#171411">
-  <meta name="description" content="Stanics — способы поддержки разработки.">
-  <title>Stanics — Поддержка</title>
+  <meta name="description" content="Stanics — ways to support development.">
+  <title>Stanics — Support</title>
   <style>
 :root{
   --bg:#171411; --panel:#211c18; --tile:#261f19; --tile-hover:#30251c;
@@ -88,26 +88,26 @@ a.method:hover,details.method:hover{background:var(--tile-hover);border-color:#a
     <div class="wrap topbar-inner">
       <a class="brand" href="#support" aria-label="Stanics"><span class="mark">S</span><span class="brand-word">STANICS</span></a>
       <div class="lang" role="group" aria-label="Language / Язык">
-        <button id="ruBtn" type="button" aria-pressed="true">RU</button>
-        <button id="enBtn" type="button" aria-pressed="false">EN</button>
+        <button id="ruBtn" type="button" aria-pressed="false">RU</button>
+        <button id="enBtn" type="button" aria-pressed="true">EN</button>
       </div>
     </div>
   </header>
   <main class="wrap">
     <section class="support" id="support" aria-labelledby="supportTitle">
-      <div class="intro"><h1 id="supportTitle" data-i18n="title">Поддержать разработку</h1><p class="subtitle" data-i18n="intro">Выберите удобный способ перевода.</p></div>
+      <div class="intro"><h1 id="supportTitle" data-i18n="title">Support development</h1><p class="subtitle" data-i18n="intro">Choose a transfer method.</p></div>
       <div class="method-list">
         <a class="method" href="https://pay.cloudtips.ru/p/01a638f4" target="_blank" rel="noopener noreferrer">
           <span class="method-main">
             <span class="symbol" aria-hidden="true">₽</span>
-            <span class="method-title"><strong data-i18n="russia">Из России</strong><small data-i18n="russiaDesc">Рубли · СБП · российские карты</small></span>
+            <span class="method-title"><strong data-i18n="russia">From Russia</strong><small data-i18n="russiaDesc">RUB · SBP · Russian bank cards</small></span>
             <span class="method-arrow" aria-hidden="true">↗</span>
           </span>
         </a>
         <a class="method" href="https://stanics-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">
           <span class="method-main">
             <span class="symbol" aria-hidden="true">$</span>
-            <span class="method-title"><strong data-i18n="world">Из других стран</strong><small data-i18n="worldDesc">Международные карты · Fourthwall</small></span>
+            <span class="method-title"><strong data-i18n="world">From other countries</strong><small data-i18n="worldDesc">International cards · Fourthwall</small></span>
             <span class="method-arrow" aria-hidden="true">↗</span>
           </span>
         </a>
@@ -129,9 +129,9 @@ a.method:hover,details.method:hover{background:var(--tile-hover);border-color:#a
     };
     const ruBtn=document.getElementById('ruBtn');
     const enBtn=document.getElementById('enBtn');
-    let language='ru';
-    function setLanguage(lang){
-      language=lang==='en'?'en':'ru';
+    let language='en';
+    function setLanguage(lang,remember=false){
+      language=lang==='ru'?'ru':'en';
       document.documentElement.lang=language;
       for(const el of document.querySelectorAll('[data-i18n]')){
         const key=el.dataset.i18n;
@@ -141,12 +141,19 @@ a.method:hover,details.method:hover{background:var(--tile-hover);border-color:#a
       enBtn.setAttribute('aria-pressed',String(language==='en'));
       document.title=language==='ru'?'Stanics — Поддержка':'Stanics — Support';
       document.querySelector('meta[name="description"]').content=language==='ru'?'Stanics — способы поддержки разработки.':'Stanics — ways to support development.';
-      try{localStorage.setItem('stanics-site-language',language)}catch(e){}
+      if(remember){
+        try{localStorage.setItem('stanics-site-language',language)}catch(e){}
+      }
     }
-    ruBtn.addEventListener('click',()=>setLanguage('ru'));
-    enBtn.addEventListener('click',()=>setLanguage('en'));
-    let initial='ru';
-    try{const saved=localStorage.getItem('stanics-site-language');if(saved==='ru'||saved==='en')initial=saved}catch(e){}
+    ruBtn.addEventListener('click',()=>setLanguage('ru',true));
+    enBtn.addEventListener('click',()=>setLanguage('en',true));
+    const requested=new URLSearchParams(window.location.search).get('lang');
+    let initial='en';
+    if(requested==='ru'||requested==='en'){
+      initial=requested;
+    }else{
+      try{const saved=localStorage.getItem('stanics-site-language');if(saved==='ru'||saved==='en')initial=saved}catch(e){}
+    }
     setLanguage(initial);
   })();
   </script>
